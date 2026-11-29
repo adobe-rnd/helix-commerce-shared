@@ -38,10 +38,15 @@ describe('Cache key exports', () => {
 });
 
 describe('computePurgeKeys', () => {
-  for (const path of ['/index.json', '/us/en/products/index.json', '/sitemap.xml', '/us/en/sitemap.xml']) {
+  for (const path of [
+    '/index.json', '/us/en/products/index.json',
+    '/sitemap.xml', '/us/en/sitemap.xml',
+    '/merchant-center-feed.xml', '/us/en/products/merchant-center-feed.xml',
+  ]) {
     for (const options of OPTIONS) {
       it(`returns only the tagged path key for ${path} with ${JSON.stringify(options)}`, async () => {
         const keys = await cache.computePurgeKeys(ORG, SITE, path, options);
+        // Merchant feeds use sitemap response keys in the pipeline.
         const responseKeys = path.endsWith('/index.json')
           ? await cache.computeIndexResponseKeys(ORG, SITE, path)
           : await cache.computeSitemapResponseKeys(ORG, SITE, path);

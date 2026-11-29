@@ -22,7 +22,7 @@ Use `computePurgeKeys(org, site, path, { contentBusId } = {})` to select keys fo
 | Changed resource | Purge keys |
 | --- | --- |
 | Product path, extensionless or `.json` | Both product path variants, plus the supplied path's authored-content key when `contentBusId` is configured |
-| Path ending in `/index.json` or `/sitemap.xml` | The exact resource-path key only |
+| Path ending in `/index.json`, `/sitemap.xml`, or `/merchant-center-feed.xml` | The exact resource-path key only |
 | `/_pricerules` | The price-rules group key |
 
 The purge helper never includes the site-wide key. It does not support media or

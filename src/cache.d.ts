@@ -144,7 +144,8 @@ export const computeSitemapKeys: typeof computeSitemapResponseKeys;
 export const computeMediaKeys: typeof computeMediaResponseKeys;
 
 /**
- * Compute purge keys for product, index.json, sitemap.xml, or /_pricerules paths.
+ * Compute purge keys for products, index.json, sitemap.xml, merchant-center-feed.xml,
+ * or /_pricerules paths.
  * Never includes the site key. Other resources, including media, are unsupported.
  * Unrecognized paths are treated as product paths, not rejected.
  * @param org - The organization identifier

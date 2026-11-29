@@ -167,7 +167,8 @@ export const computeSitemapKeys = computeSitemapResponseKeys;
 export const computeMediaKeys = computeMediaResponseKeys;
 
 /**
- * Compute purge keys for product, index.json, sitemap.xml, or /_pricerules paths.
+ * Compute purge keys for products, index.json, sitemap.xml, merchant-center-feed.xml,
+ * or /_pricerules paths.
  * Never includes the site key. Other resources, including media, are unsupported.
  * Unrecognized paths are treated as product paths, not rejected.
  * @param {string} org
@@ -180,7 +181,9 @@ export async function computePurgeKeys(org, site, path, { contentBusId } = {}) {
   if (path === '/_pricerules') {
     return [computePriceRulesKey(org, site)];
   }
-  if (path.endsWith('/index.json') || path.endsWith('/sitemap.xml')) {
+  if (path.endsWith('/index.json')
+    || path.endsWith('/sitemap.xml')
+    || path.endsWith('/merchant-center-feed.xml')) {
     return [await computeProductPathKey(org, site, path)];
   }
   const keys = getProductPathVariants(path)

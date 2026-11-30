@@ -30,6 +30,9 @@ other resource types and does not validate inputs. Unrecognized paths are treate
 as product paths, not rejected. Callers must supply supported paths. It only
 computes keys. Batching, deduplication, and CDN requests belong to the caller.
 
-Individual generators such as `computeProductPathKey`, `computeAuthoredContentKey`,
+Individual generators such as `computeResourcePathKey`, `computeAuthoredContentKey`,
 `computeSiteKey`, `compute404Key`, and `computePriceRulesKey` remain available for
 both response tagging and explicit purge operations.
+
+`computeProductPathKey` remains a deprecated alias of `computeResourcePathKey`,
+with the same arguments and generated keys. Existing imports continue to work.

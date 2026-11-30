@@ -13,15 +13,18 @@
 import { computeSurrogateKey } from '@adobe/helix-shared-utils';
 
 /**
- * Compute the surrogate key for a product path.
+ * Compute the surrogate key for an exact resource path.
  * @param {string} org
  * @param {string} site
- * @param {string} path - The product path (e.g., /products/blender-pro-500)
+ * @param {string} path - A product, index, sitemap, or merchant-feed path
  * @returns {Promise<string>}
  */
-export async function computeProductPathKey(org, site, path) {
+export async function computeResourcePathKey(org, site, path) {
   return computeSurrogateKey(`/${org}/${site}${path}`);
 }
+
+/** @deprecated Use computeResourcePathKey for exact resource-path keys. */
+export const computeProductPathKey = computeResourcePathKey;
 
 /**
  * Return the cacheable URL path variants for a Commerce product.
@@ -89,7 +92,7 @@ export function computePriceRulesKey(org, site) {
  */
 export async function computeProductResponseKeys(org, site, path, contentBusId) {
   const keys = [
-    await computeProductPathKey(org, site, path),
+    await computeResourcePathKey(org, site, path),
     computeSiteKey(org, site),
   ];
 
@@ -113,7 +116,7 @@ export async function computeProductResponseKeys(org, site, path, contentBusId) 
  */
 export async function computeIndexResponseKeys(org, site, path) {
   return [
-    await computeProductPathKey(org, site, path),
+    await computeResourcePathKey(org, site, path),
     computeSiteKey(org, site),
   ];
 }
@@ -128,7 +131,7 @@ export async function computeIndexResponseKeys(org, site, path) {
  */
 export async function computeSitemapResponseKeys(org, site, path) {
   return [
-    await computeProductPathKey(org, site, path),
+    await computeResourcePathKey(org, site, path),
     computeSiteKey(org, site),
   ];
 }
@@ -184,10 +187,10 @@ export async function computePurgeKeys(org, site, path, { contentBusId } = {}) {
   if (path.endsWith('/index.json')
     || path.endsWith('/sitemap.xml')
     || path.endsWith('/merchant-center-feed.xml')) {
-    return [await computeProductPathKey(org, site, path)];
+    return [await computeResourcePathKey(org, site, path)];
   }
   const keys = getProductPathVariants(path)
-    .map((variant) => computeProductPathKey(org, site, variant));
+    .map((variant) => computeResourcePathKey(org, site, variant));
   if (contentBusId) {
     keys.push(computeAuthoredContentKey(contentBusId, path));
   }

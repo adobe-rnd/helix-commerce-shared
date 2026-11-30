@@ -11,17 +11,20 @@
  */
 
 /**
- * Compute the surrogate key for a product path.
+ * Compute the surrogate key for an exact resource path.
  * @param org - The organization identifier
  * @param site - The site identifier
- * @param path - The product path (e.g., /products/blender-pro-500)
+ * @param path - A product, index, sitemap, or merchant-feed path
  * @returns A promise that resolves to the computed surrogate key
  */
-export function computeProductPathKey(
+export function computeResourcePathKey(
   org: string,
   site: string,
   path: string
 ): Promise<string>;
+
+/** @deprecated Use computeResourcePathKey for exact resource-path keys. */
+export const computeProductPathKey: typeof computeResourcePathKey;
 
 /**
  * Return the cacheable URL path variants for a Commerce product.

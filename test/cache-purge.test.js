@@ -19,6 +19,10 @@ const SITE_KEY = cache.computeSiteKey(ORG, SITE);
 const OPTIONS = [undefined, {}, { contentBusId: '' }, { contentBusId: 'content-bus' }];
 
 describe('Cache key exports', () => {
+  it('exports the deprecated product path name as the same resource-path function', () => {
+    assert.strictEqual(cache.computeProductPathKey, cache.computeResourcePathKey);
+  });
+
   for (const resource of ['Product', 'Index', 'Sitemap', 'Media']) {
     it(`exports the deprecated ${resource} name as the same response-key function`, () => {
       assert.strictEqual(
@@ -35,6 +39,22 @@ describe('Cache key exports', () => {
       [SITE_KEY, `${SITE_KEY}_media`, `${SITE_KEY}/1234hash`],
     );
   });
+});
+
+describe('computeResourcePathKey', () => {
+  // Fixed keys captured before the rename protect existing cache entries.
+  for (const [path, expected] of [
+    ['/products/blender-pro-500', 'ZB7d8561tx75wQVt'],
+    ['/products/blender-pro-500.json', 'hPE21vowD4tVyGaX'],
+    ['/us/en/products/index.json', 'o6e_ncA5Cr1dEwop'],
+    ['/us/en/sitemap.xml', 'oyo_MJNHSMQlGWn9'],
+    ['/us/en/products/merchant-center-feed.xml', 'josjCmFAMVvfyOwW'],
+  ]) {
+    it(`preserves the existing key for ${path} through both exports`, async () => {
+      assert.strictEqual(await cache.computeResourcePathKey(ORG, SITE, path), expected);
+      assert.strictEqual(await cache.computeProductPathKey(ORG, SITE, path), expected);
+    });
+  }
 });
 
 describe('computePurgeKeys', () => {

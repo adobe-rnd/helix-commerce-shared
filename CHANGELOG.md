@@ -1,3 +1,16 @@
+# [1.20.0](https://github.com/adobe-rnd/helix-product-shared/compare/v1.19.1...v1.20.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **cache:** purge merchant feeds by exact path ([13c6e40](https://github.com/adobe-rnd/helix-product-shared/commit/13c6e40cbdb4c78a5175441564db55b921b7046e))
+
+
+### Features
+
+* **cache:** add resource-neutral path key export ([8c71705](https://github.com/adobe-rnd/helix-product-shared/commit/8c71705c1b354c05c66257fcb220b27ef3061f64))
+* **cache:** separate response keys from purge selection ([26daca3](https://github.com/adobe-rnd/helix-product-shared/commit/26daca395ce8609fcf6825dc737d99638221cf0c)), closes [#92](https://github.com/adobe-rnd/helix-product-shared/issues/92)
+
 ## [1.19.1](https://github.com/adobe-rnd/helix-product-shared/compare/v1.19.0...v1.19.1) (2026-10-30)
 
 

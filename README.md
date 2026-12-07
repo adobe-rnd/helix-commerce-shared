@@ -36,3 +36,17 @@ both response tagging and explicit purge operations.
 
 `computeProductPathKey` remains a deprecated alias of `computeResourcePathKey`,
 with the same arguments and generated keys. Existing imports continue to work.
+
+## Shared secrets
+
+Runtime-neutral helpers (standard Web Crypto only; Cloudflare Workers and Node.js 20+)
+for checking shared secrets such as API keys:
+
+- `timingSafeEqual(a, b)`: resolves `true` if both are equal non-empty strings. Values are
+  compared as HMAC-SHA256 tags under a random per-isolate key, so neither content nor
+  length of the expected value leaks through timing.
+- `parseSecretList(config)`: a comma-separated string or a string array becomes a list of
+  trimmed, non-empty secrets; anything else becomes `[]`.
+- `verifySharedSecret(candidate, config)`: resolves `true` if `candidate` equals any secret
+  in `config`. Every secret is compared, so `"new-key, old-key"` supports key rotation
+  without revealing which key matched. Empty or missing config never matches.

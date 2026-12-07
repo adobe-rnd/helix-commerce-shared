@@ -42,11 +42,17 @@ with the same arguments and generated keys. Existing imports continue to work.
 Runtime-neutral helpers (standard Web Crypto only; Cloudflare Workers and Node.js 20+)
 for checking shared secrets such as API keys:
 
-- `timingSafeEqual(a, b)`: resolves `true` if both are equal non-empty strings. Values are
-  compared as HMAC-SHA256 tags under a random per-isolate key, so neither content nor
-  length of the expected value leaks through timing.
+- `timingSafeEqual(a, b)`: resolves `true` if both are equal non-empty, well-formed strings.
+  `b` is signed with HMAC-SHA256 under a random, secret, per-isolate key and `a` is verified
+  against that tag. The random secret key is what makes this safe: Node.js compares HMAC tags
+  with plain `memcmp`, which only reveals tag prefixes nobody can predict. Content doesn't
+  leak; length is only hidden at SHA-256 block granularity (64 bytes).
 - `parseSecretList(config)`: a comma-separated string or a string array becomes a list of
   trimmed, non-empty secrets; anything else becomes `[]`.
 - `verifySharedSecret(candidate, config)`: resolves `true` if `candidate` equals any secret
   in `config`. Every secret is compared, so `"new-key, old-key"` supports key rotation
-  without revealing which key matched. Empty or missing config never matches.
+  without revealing which key matched (the number of keys is observable). Empty or missing
+  config never matches.
+
+Both async helpers reject if Web Crypto fails (e.g. key generation). Treat a rejection as
+unauthenticated rather than letting it surface as a server error.

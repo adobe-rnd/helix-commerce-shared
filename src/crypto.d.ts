@@ -11,8 +11,11 @@
  */
 
 /**
- * Compares two strings in constant time, without leaking content or length.
- * Returns `false` if either value is not a non-empty string.
+ * Compares two strings without leaking the expected value through timing
+ * (double HMAC-SHA256 under a random per-isolate key; length is only hidden at
+ * 64-byte block granularity).
+ * Returns `false` if either value is not a non-empty, well-formed string.
+ * Rejects if Web Crypto fails; callers should treat a rejection as unauthenticated.
  */
 export declare function timingSafeEqual(a: unknown, b: unknown): Promise<boolean>;
 
@@ -23,8 +26,10 @@ export declare function timingSafeEqual(a: unknown, b: unknown): Promise<boolean
 export declare function parseSecretList(secretConfig: unknown): string[];
 
 /**
- * Checks a candidate against one or more configured secrets in constant time,
- * comparing every configured secret (no short-circuit).
+ * Checks a candidate against one or more configured secrets, comparing every
+ * configured secret (no short-circuit), so the matching secret is not revealed.
+ * The number of configured secrets is observable through timing.
+ * Rejects if Web Crypto fails; callers should treat a rejection as unauthenticated.
  */
 export declare function verifySharedSecret(
   candidate: unknown,

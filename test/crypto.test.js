@@ -64,11 +64,38 @@ describe('timingSafeEqual', () => {
     assert.equal(await timingSafeEqual('a', 'a'.repeat(1000)), false);
   });
 
+  it('signs and verifies even when lengths differ (no length shortcut)', async () => {
+    await timingSafeEqual('warm', 'warm'); // ensure the key is cached
+    const sign = spySubtle('sign');
+    const verify = spySubtle('verify');
+    try {
+      for (const [a, b] of [['secret', 'secret-value'], ['secret-value', 'secret'], ['a', 'a'.repeat(1000)]]) {
+        sign.calls = 0;
+        verify.calls = 0;
+        // eslint-disable-next-line no-await-in-loop
+        assert.equal(await timingSafeEqual(a, b), false);
+        assert.equal(sign.calls, 1);
+        assert.equal(verify.calls, 1);
+      }
+    } finally {
+      verify.restore();
+      sign.restore();
+    }
+  });
+
   it('handles multibyte UTF-8 strings', async () => {
     assert.equal(await timingSafeEqual('clé-🔑-秘密', 'clé-🔑-秘密'), true);
     assert.equal(await timingSafeEqual('clé-🔑-秘密', 'cle-🔑-秘密'), false);
     // same UTF-16 length, different bytes
     assert.equal(await timingSafeEqual('é', 'e'), false);
+  });
+
+  it('returns false for strings with lone surrogates', async () => {
+    // TextEncoder maps lone surrogates to U+FFFD, which would make these compare equal
+    assert.equal(await timingSafeEqual('\uD800', '\uDC00'), false);
+    assert.equal(await timingSafeEqual('\uD800', '\uD800'), false);
+    assert.equal(await timingSafeEqual('x\uD83D', 'x\uFFFD'), false);
+    assert.equal(await timingSafeEqual('x\uFFFD', 'x\uD83D'), false);
   });
 
   it('is case sensitive and does not trim', async () => {
@@ -230,6 +257,11 @@ describe('verifySharedSecret', () => {
     assert.equal(await verifySharedSecret('cle-🔑', 'other, clé-🔑'), false);
   });
 
+  it('does not match lone surrogates against U+FFFD', async () => {
+    assert.equal(await verifySharedSecret('x\uD83D', 'x\uFFFD'), false);
+    assert.equal(await verifySharedSecret('x\uFFFD', ['other', 'x\uD83D']), false);
+  });
+
   it('returns false when no secrets are configured', async () => {
     for (const config of [undefined, null, '', '   ', ' , , ', [], ['', null], 42, {}]) {
       // eslint-disable-next-line no-await-in-loop
@@ -254,11 +286,13 @@ describe('verifySharedSecret', () => {
 
     beforeEach(async () => {
       await timingSafeEqual('warm', 'warm'); // ensure the key is cached
-      ctx.spy = spySubtle('verify');
+      ctx.sign = spySubtle('sign');
+      ctx.verify = spySubtle('verify');
     });
 
     afterEach(() => {
-      ctx.spy.restore();
+      ctx.verify.restore();
+      ctx.sign.restore();
     });
 
     for (const [candidate, expected] of [
@@ -266,10 +300,13 @@ describe('verifySharedSecret', () => {
       ['key2', true],
       ['key3', true],
       ['nope', false],
+      ['k', false],
+      ['key1-longer', false],
     ]) {
       it(`compares every key when candidate is ${candidate}`, async () => {
         assert.equal(await verifySharedSecret(candidate, config), expected);
-        assert.equal(ctx.spy.calls, 3);
+        assert.equal(ctx.sign.calls, 3);
+        assert.equal(ctx.verify.calls, 3);
       });
     }
   });

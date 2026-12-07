@@ -43,13 +43,22 @@ function getHmacKey() {
 }
 
 /**
- * Compares two strings in constant time.
+ * Compares two strings without leaking the expected value through timing.
  *
- * Both values are mapped onto fixed-size HMAC-SHA256 tags under a random
- * per-isolate key, and the tags are compared by `crypto.subtle.verify`, so
- * neither the content nor the length of the expected value is leaked.
+ * `b` is signed with HMAC-SHA256 under a random, secret, per-isolate key and
+ * `a` is checked against that tag with `crypto.subtle.verify` (double HMAC).
+ * The guarantee comes from the random secret key, not from the tag
+ * comparison: Node.js compares HMAC tags with plain `memcmp`, so an early exit
+ * can only reveal a prefix of tags the caller can neither predict nor steer.
+ * Do not replace the key with a fixed or derived key, or the HMAC with a plain
+ * digest.
  *
- * Returns `false` if either value is not a non-empty string.
+ * Content is not leaked. Length is only hidden at SHA-256 block granularity
+ * (64 bytes): signing a longer secret takes measurably more work.
+ *
+ * Returns `false` if either value is not a non-empty, well-formed string
+ * (lone surrogates would otherwise be encoded as U+FFFD and could compare equal).
+ * Rejects if Web Crypto fails (e.g. key generation); treat that as unauthenticated.
  *
  * @param {unknown} a - candidate value (e.g. from a request)
  * @param {unknown} b - expected value (e.g. a configured secret)
@@ -57,6 +66,9 @@ function getHmacKey() {
  */
 export async function timingSafeEqual(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || a.length === 0 || b.length === 0) {
+    return false;
+  }
+  if (!a.isWellFormed() || !b.isWellFormed()) {
     return false;
   }
   const key = await getHmacKey();
@@ -90,7 +102,9 @@ export function parseSecretList(secretConfig) {
  * Checks a candidate against one or more configured secrets in constant time.
  *
  * Every configured secret is compared (no short-circuit on the first match),
- * so the response time does not reveal which secret matched.
+ * so the response time does not reveal which secret matched. The time is
+ * proportional to the number of configured secrets, so their count is observable.
+ * Rejects if Web Crypto fails; treat that as unauthenticated.
  *
  * @param {unknown} candidate - value to verify (e.g. from a request header)
  * @param {unknown} secretConfig - a secret, a comma-separated list of secrets,
@@ -105,11 +119,6 @@ export async function verifySharedSecret(candidate, secretConfig) {
   if (keys.length === 0) {
     return false;
   }
-  let matched = false;
-  for (const key of keys) {
-    // eslint-disable-next-line no-await-in-loop
-    const ok = await timingSafeEqual(candidate, key);
-    matched = matched || ok;
-  }
-  return matched;
+  const results = await Promise.all(keys.map((key) => timingSafeEqual(candidate, key)));
+  return results.includes(true);
 }

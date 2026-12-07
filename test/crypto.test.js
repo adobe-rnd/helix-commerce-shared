@@ -162,6 +162,39 @@ describe('timingSafeEqual', () => {
       spy.restore();
     }
   });
+
+  it('generates a single key for concurrent comparisons on a cold cache', async () => {
+    // fresh module instance, so the key cache is empty
+    // eslint-disable-next-line import/no-unresolved
+    const fresh = await import('../src/crypto.js?cold');
+    const original = crypto.subtle.generateKey.bind(crypto.subtle);
+    let release;
+    const gate = new Promise((resolve) => {
+      release = resolve;
+    });
+    const spy = spySubtle('generateKey', async (...args) => {
+      await gate;
+      return original(...args);
+    });
+    try {
+      const pending = Promise.all([
+        fresh.timingSafeEqual('a', 'a'),
+        fresh.timingSafeEqual('a', 'b'),
+        fresh.verifySharedSecret('key2', 'key1, key2, key3'),
+        fresh.verifySharedSecret('nope', ['key1', 'key2']),
+      ]);
+      // let every comparison reach the key lookup while generation is pending
+      await new Promise((resolve) => {
+        setImmediate(resolve);
+      });
+      assert.equal(spy.calls, 1);
+      release();
+      assert.deepEqual(await pending, [true, false, true, false]);
+      assert.equal(spy.calls, 1);
+    } finally {
+      spy.restore();
+    }
+  });
 });
 
 describe('parseSecretList', () => {

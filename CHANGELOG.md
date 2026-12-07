@@ -1,3 +1,15 @@
+# [1.21.0](https://github.com/adobe-rnd/helix-product-shared/compare/v1.20.0...v1.21.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* **crypto:** reject lone surrogates, compare keys concurrently, document security rationale ([a41ce06](https://github.com/adobe-rnd/helix-product-shared/commit/a41ce06a11651fc77b706493a34d53026a9f1edb))
+
+
+### Features
+
+* **crypto:** add constant-time secret and multi-key verification helpers ([2f8948a](https://github.com/adobe-rnd/helix-product-shared/commit/2f8948a82d622114a4c34ed79cbf284467b0c657))
+
 # [1.20.0](https://github.com/adobe-rnd/helix-product-shared/compare/v1.19.1...v1.20.0) (2026-12-01)
 
 

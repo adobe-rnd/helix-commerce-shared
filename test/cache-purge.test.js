@@ -58,6 +58,20 @@ describe('computeResourcePathKey', () => {
 });
 
 describe('computePurgeKeys', () => {
+  const productKeys = ['kjJ4ioVbzEu0lRle', 'AXfdo0t70KqtRpcj'];
+  for (const [path, expected] of [
+    ['/us/en/products/blender', [...productKeys, 'OefTWEhujl6eePsJ']],
+    ['/us/en/products/blender.json', [...productKeys, 'rHmom_oOBLzYLZ_-']],
+    ['/us/en/products/index.json', ['o6e_ncA5Cr1dEwop']],
+    ['/_pricerules', ['main--site1--adobe_pricerules']],
+  ]) {
+    it(`selects the exact keys for ${path} in a mixed purge`, async () => {
+      const keys = await cache.computePurgeKeys(ORG, SITE, path, { contentBusId: 'content-bus' });
+      assert.deepStrictEqual(keys, expected);
+      assert.ok(!keys.includes(SITE_KEY));
+    });
+  }
+
   for (const path of [
     '/index.json', '/us/en/products/index.json',
     '/sitemap.xml', '/us/en/sitemap.xml',

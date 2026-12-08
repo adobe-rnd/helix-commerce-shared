@@ -57,17 +57,19 @@ describe('Cache Functions', () => {
   });
 
   describe('getProductPathVariants', () => {
+    const path = '/us/en/products/blender';
+
     it('returns extensionless and .json variants for an extensionless path', () => {
       assert.deepStrictEqual(
-        getProductPathVariants('/products/blender-pro-500'),
-        ['/products/blender-pro-500', '/products/blender-pro-500.json'],
+        getProductPathVariants(path),
+        [path, `${path}.json`],
       );
     });
 
     it('returns extensionless and .json variants for a .json path', () => {
       assert.deepStrictEqual(
-        getProductPathVariants('/products/blender-pro-500.json'),
-        ['/products/blender-pro-500', '/products/blender-pro-500.json'],
+        getProductPathVariants(`${path}.json`),
+        [path, `${path}.json`],
       );
     });
   });

@@ -1,4 +1,4 @@
-# helix-product-shared
+# helix-commerce-shared
 
 ## Cache keys
 

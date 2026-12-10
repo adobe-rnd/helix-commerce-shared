@@ -1,58 +1,81 @@
-# helix-product-shared
+# helix-commerce-shared
 
-## Cache keys
+[![npm](https://img.shields.io/npm/v/@adobe/helix-commerce-shared)](https://www.npmjs.com/package/@adobe/helix-commerce-shared)
+[![Build](https://github.com/adobe-rnd/helix-commerce-shared/actions/workflows/main.yaml/badge.svg)](https://github.com/adobe-rnd/helix-commerce-shared/actions/workflows/main.yaml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE.txt)
 
-Response-key builders select the keys attached as tags to cached responses. They
-include group and dependency keys so intentional broader purges remain possible.
-Purge-key selection uses the same individual key generators, but selects only the
-keys affected by a change.
+Shared types and utilities for the Edge Commerce (Product Bus) services, including the Commerce API, product pipeline, indexers and image collector.
 
-| Response-key builder | Deprecated alias |
+## Installation
+
+```bash
+npm install @adobe/helix-commerce-shared
+```
+
+## Usage
+
+```js
+import { computePurgeKeys, verifySharedSecret } from '@adobe/helix-commerce-shared';
+
+const keys = await computePurgeKeys('my-org', 'my-site', '/products/blender-pro-500');
+
+const authorized = await verifySharedSecret(request.headers.get('x-api-key'), env.API_KEYS);
+```
+
+Type definitions are available as type-only entry points:
+
+```ts
+import type * as SharedTypes from '@adobe/helix-commerce-shared/types';
+import type { StoredOrderItem } from '@adobe/helix-commerce-shared/public-types';
+```
+
+## API
+
+| Module | Exports |
 | --- | --- |
-| `computeProductResponseKeys` | `computeProductKeys` |
-| `computeIndexResponseKeys` | `computeIndexKeys` |
-| `computeSitemapResponseKeys` | `computeSitemapKeys` |
-| `computeMediaResponseKeys` | `computeMediaKeys` |
+| Storage | `StorageClient` for reading and writing products, images, query indexes, merchant feeds and index registries in the catalog bucket |
+| Cache | Response-key builders, purge-key selection and individual cache key generators |
+| Media | Image URL validation, image lookup and extraction, and media URL helpers |
+| Errors | `ResponseError`, `errorResponse` and `errorWithResponse` |
+| Indexing | Index tag validation, index path resolution and indexing job planning |
+| Crypto | `timingSafeEqual`, `parseSecretList` and `verifySharedSecret` for shared-secret checks |
 
-The deprecated exports are aliases to the same functions. Existing arguments,
-return values, and key ordering are unchanged.
+Each module has a TypeScript declaration file in `src/` that documents its functions.
 
-Use `computePurgeKeys(org, site, path, { contentBusId } = {})` to select keys for:
+## Public types
 
-| Changed resource | Purge keys |
-| --- | --- |
-| Product path, extensionless or `.json` | Both product path variants, plus the supplied path's authored-content key when `contentBusId` is configured |
-| Path ending in `/index.json`, `/sitemap.xml`, or `/merchant-center-feed.xml` | The exact resource-path key only |
-| `/_pricerules` | The price-rules group key |
+The generated region of `src/types/public.d.ts` is maintained by [helix-commerce-api](https://github.com/adobe-rnd/helix-commerce-api), which opens pull requests here when its public types change. Do not edit that region by hand. Types below the generated region are maintained in this repository.
 
-The purge helper never includes the site-wide key. It does not support media or
-other resource types and does not validate inputs. Unrecognized paths are treated
-as product paths, not rejected. Callers must supply supported paths. It only
-computes keys. Batching, deduplication, and CDN requests belong to the caller.
+## Renovate preset
 
-Individual generators such as `computeResourcePathKey`, `computeAuthoredContentKey`,
-`computeSiteKey`, `compute404Key`, and `computePriceRulesKey` remain available for
-both response tagging and explicit purge operations.
+`default.json` is a shared [Renovate](https://docs.renovatebot.com/) preset for Edge Commerce repositories. To use it, add this to the repository's Renovate config:
 
-`computeProductPathKey` remains a deprecated alias of `computeResourcePathKey`,
-with the same arguments and generated keys. Existing imports continue to work.
+```json
+{
+  "extends": ["github>adobe-rnd/helix-commerce-shared"]
+}
+```
 
-## Shared secrets
+## Development
 
-Runtime-neutral helpers (standard Web Crypto only; Cloudflare Workers and Node.js 20+)
-for checking shared secrets such as API keys:
+Requires Node.js 22.
 
-- `timingSafeEqual(a, b)`: resolves `true` if both are equal non-empty, well-formed strings.
-  `b` is signed with HMAC-SHA256 under a random, secret, per-isolate key and `a` is verified
-  against that tag. The random secret key is what makes this safe: Node.js compares HMAC tags
-  with plain `memcmp`, which only reveals tag prefixes nobody can predict. Content doesn't
-  leak; length is only hidden at SHA-256 block granularity (64 bytes).
-- `parseSecretList(config)`: a comma-separated string or a string array becomes a list of
-  trimmed, non-empty secrets; anything else becomes `[]`.
-- `verifySharedSecret(candidate, config)`: resolves `true` if `candidate` equals any secret
-  in `config`. Every secret is compared, so `"new-key, old-key"` supports key rotation
-  without revealing which key matched (the number of keys is observable). Empty or missing
-  config never matches.
+```bash
+npm ci
+npm test       # unit tests with coverage
+npm run lint
+```
 
-Both async helpers reject if Web Crypto fails (e.g. key generation). Treat a rejection as
-unauthenticated rather than letting it surface as a server error.
+A pre-commit hook runs ESLint on staged files.
+
+## Releasing
+
+Releases are automated with [semantic-release](https://semantic-release.gitbook.io/). Every push to `main` analyzes the [conventional commit](https://www.conventionalcommits.org/) messages, then publishes a new version to npm and creates a GitHub release when needed.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE.txt).

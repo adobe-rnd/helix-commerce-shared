@@ -1,5 +1,5 @@
 {
-  "name": "@dylandepass/helix-product-shared",
+  "name": "@adobe/helix-commerce-shared",
   "version": "1.21.0",
   "description": "Shared logic for Helix Product Bus",
   "main": "src/index.js",
@@ -18,10 +18,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/adobe-rnd/helix-product-shared"
+    "url": "https://github.com/adobe-rnd/helix-commerce-shared"
   },
   "bugs": {
-    "url": "https://github.com/adobe-rnd/helix-product-shared/issues"
+    "url": "https://github.com/adobe-rnd/helix-commerce-shared/issues"
   },
   "license": "Apache-2.0",
   "lint-staged": {

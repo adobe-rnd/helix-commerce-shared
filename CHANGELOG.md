@@ -1,3 +1,11 @@
+## [1.21.1](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.21.0...v1.21.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* publish as @adobe/helix-commerce-shared ([20cfe20](https://github.com/adobe-rnd/helix-commerce-shared/commit/20cfe2055f7108903fc17925478f208172413402))
+* publish as @adobe/helix-product-shared ([1d578c1](https://github.com/adobe-rnd/helix-commerce-shared/commit/1d578c1657a84bbb9b015a044d8dda10e5a5c0d8))
+
 # [1.21.0](https://github.com/adobe-rnd/helix-product-shared/compare/v1.20.0...v1.21.0) (2026-12-07)
 
 

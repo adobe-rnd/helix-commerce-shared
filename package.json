@@ -1,5 +1,5 @@
 {
-  "name": "@dylandepass/helix-product-shared",
+  "name": "@adobe/helix-product-shared",
   "version": "1.21.0",
   "description": "Shared logic for Helix Product Bus",
   "main": "src/index.js",

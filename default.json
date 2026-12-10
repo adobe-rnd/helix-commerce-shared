@@ -11,6 +11,7 @@
       "description": "Bump the declared range instead of widening it, so lockfile and manifest stay in step",
       "matchPackageNames": [
         "/^@dylandepass\\//",
+        "/^@adobe\\/helix-product-/",
         "/^@adobe\\/helix-shared-/",
         "@adobe/fetch"
       ],

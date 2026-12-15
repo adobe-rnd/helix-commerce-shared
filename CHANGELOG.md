@@ -1,3 +1,10 @@
+## [1.22.1](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.22.0...v1.22.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **types:** sync public types from helix-commerce-api[#709](https://github.com/adobe-rnd/helix-commerce-shared/issues/709) ([67d526e](https://github.com/adobe-rnd/helix-commerce-shared/commit/67d526ec6d609c088b980acdc92931f2489bf937))
+
 # [1.22.0](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.21.2...v1.22.0) (2026-12-15)
 
 

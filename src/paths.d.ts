@@ -12,14 +12,15 @@
 
 /*
  * Product and directory path rules. They mirror Edge Delivery (AEM): a path accepted here is
- * one Edge Delivery can publish and serve, and a path rejected here is rejected or rewritten
- * by it.
+ * one Edge Delivery can publish and serve as a page, and a path rejected here is one it
+ * rejects, rewrites, or treats as a resource with an extension rather than a page.
  *
  * - Folder segment: `[A-Za-z0-9_.]+` runs joined by single `-` (no leading, trailing or
  *   repeated `-`), not `.` alone and without `..`. Uppercase, `.` and `_` are allowed
  *   anywhere. Equivalent to `(?!\.$)(?!.*\.\.)[A-Za-z0-9_.]+(?:-[A-Za-z0-9_.]+)*`.
- * - Last segment of a product path: `[a-z0-9]+(?:-[a-z0-9]+)*`, the only names the Edge
- *   Delivery admin API publishes (it rewrites others, e.g. `Test_Path` → `test-path`).
+ * - Last segment of a product path: `[a-z0-9]+(?:-[a-z0-9]+)*`, the only extensionless
+ *   (page) names the Edge Delivery admin API publishes (it rewrites others, e.g. `Test_Path`
+ *   → `test-path`; a name with a `.`, such as `b.c`, is kept as a resource, not a page).
  * - At most {@link MAX_PATH_LENGTH} characters.
  *
  * Examples: `/products/_p/_q/s_t/test-path-0-1797280652` and `/products/V1.2/item` are valid
@@ -31,7 +32,7 @@
  * Maximum length of a request path (950), as enforced by Edge Delivery. Storage keys are
  * limited to 1024 bytes, which also hold a prefix.
  */
-export const MAX_PATH_LENGTH: number;
+export const MAX_PATH_LENGTH: 950;
 
 /**
  * Product path: `/`, zero or more folder segments each followed by `/`, then a last segment.
@@ -60,15 +61,21 @@ export interface DeliveryPathError {
  * 2. `//`, `..` or `/./`: 400 `Illegal path`
  * 3. longer than {@link MAX_PATH_LENGTH}: 400 `Path too long (max length: 950)`
  *
+ * Non-strings fail closed with the 404.
+ *
  * @param pathname URL pathname (not decoded)
  * @returns `null` if the path passes, else the error status and message
  */
-export function checkDeliveryPath(pathname: string): DeliveryPathError | null;
+export function checkDeliveryPath(pathname: unknown): DeliveryPathError | null;
 
 /**
  * Whether `path` is a valid product path: matches {@link PRODUCT_PATH_PATTERN} (or
  * {@link PRODUCT_PATH_WITH_JSON_PATTERN} with `allowJson`) and has at most
  * {@link MAX_PATH_LENGTH} characters, not counting a `.json` suffix. `false` for non-strings.
+ *
+ * With `allowJson`, a product path of 946 to 950 characters is valid, but its `.json` URL is
+ * longer than {@link MAX_PATH_LENGTH}, so {@link checkDeliveryPath} rejects it with 400
+ * `Path too long`. Edge Delivery behaves the same for a page's `.plain.html`.
  */
 export function isValidProductPath(
   path: unknown,

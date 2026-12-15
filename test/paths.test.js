@@ -73,9 +73,17 @@ describe('paths', () => {
       // order: characters, then illegal sequences, then length
       [`/a b//${'x'.repeat(1000)}`, notFound],
       [`/a//${'x'.repeat(1000)}`, illegal],
+      // non-strings fail closed
+      [undefined, notFound],
+      [null, notFound],
+      [42, notFound],
+      [['/a'], notFound],
     ];
     cases.forEach(([path, expected]) => {
-      it(`${path.length > 60 ? `${path.slice(0, 20)}… (${path.length})` : JSON.stringify(path)}`, () => {
+      const name = typeof path === 'string' && path.length > 60
+        ? `${path.slice(0, 20)}… (${path.length})`
+        : JSON.stringify(path);
+      it(`${name}`, () => {
         assert.deepStrictEqual(checkDeliveryPath(path), expected);
       });
     });
@@ -273,6 +281,31 @@ describe('paths', () => {
         const path = `/x/${name}`;
         const eds = checkDeliveryPath(path) === null && sanitizeName(name) === name;
         assert.strictEqual(isValidProductPath(path), eds, path);
+      }
+    });
+
+    it('multi-segment paths', () => {
+      const paths = [];
+      const buildPaths = (prefix, depth) => {
+        if (prefix) {
+          paths.push(`/${prefix}`);
+        }
+        if (depth > 0) {
+          [...alphabet, '/'].forEach((c) => buildPaths(prefix + c, depth - 1));
+        }
+      };
+      buildPaths('', 4);
+      const isFolder = (s) => s !== '' && sanitizeFolderName(s) === s.toLowerCase();
+      for (const path of paths) {
+        const segments = path.slice(1).split('/');
+        const last = segments.pop();
+        const product = checkDeliveryPath(path) === null
+          && segments.every(isFolder)
+          && last !== '' && sanitizeName(last) === last;
+        assert.strictEqual(isValidProductPath(path), product, path);
+        const directory = checkDeliveryPath(`${path}/x`) === null
+          && [...segments, last].every(isFolder);
+        assert.strictEqual(isValidDirectoryPath(path), directory, path);
       }
     });
   });

@@ -35,12 +35,12 @@ export const PRODUCT_PATH_WITH_JSON_PATTERN = new RegExp(`^\\/(?:${FOLDER}\\/)*$
 export const DIRECTORY_PATH_PATTERN = new RegExp(`^\\/${FOLDER}(?:\\/${FOLDER})*$`);
 
 /**
- * Edge Delivery's request path checks, in its order.
- * @param {string} pathname
+ * Edge Delivery's request path checks, in its order. Non-strings fail with the 404.
+ * @param {unknown} pathname
  * @returns {{ status: number, message: string } | null}
  */
 export function checkDeliveryPath(pathname) {
-  if (!/^[/a-zA-Z0-9._-]*$/.test(pathname)) {
+  if (typeof pathname !== 'string' || !/^[/a-zA-Z0-9._-]*$/.test(pathname)) {
     return { status: 404, message: 'Unsupported characters in path' };
   }
   if (/\/\/|\.\.|\/\.\//.test(pathname)) {

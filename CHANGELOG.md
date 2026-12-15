@@ -1,3 +1,10 @@
+## [1.22.2](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.22.1...v1.22.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* share the index storage key builder so the root index never gets a // key ([9b38624](https://github.com/adobe-rnd/helix-commerce-shared/commit/9b3862443bcccc8e225272c7aa935f7f0e476e18)), closes [#108](https://github.com/adobe-rnd/helix-commerce-shared/issues/108)
+
 ## [1.22.1](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.22.0...v1.22.1) (2026-12-15)
 
 

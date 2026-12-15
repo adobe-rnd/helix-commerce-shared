@@ -106,7 +106,7 @@ export declare class StorageClient {
    *
    * @param {string} org
    * @param {string} site
-   * @param {string} rootPath
+   * @param {string} rootPath index root path, `/` or `''` for the root index (key: `indexStoreKey`)
    * @returns {Promise<SharedTypes.StoredIndex>}
    */
   fetchQueryIndexByPath(org: string, site: string, rootPath: string): Promise<SharedTypes.StoredIndex | null>;
@@ -116,7 +116,7 @@ export declare class StorageClient {
    *
    * @param {string} org
    * @param {string} site
-   * @param {string} rootPath
+   * @param {string} rootPath index root path, `/` or `''` for the root index (key: `indexStoreKey`)
    * @param {SharedTypes.StoredIndex} data
    */
   saveQueryIndexByPath(org: string, site: string, rootPath: string, data: SharedTypes.StoredIndex): Promise<void>;
@@ -126,7 +126,7 @@ export declare class StorageClient {
    *
    * @param {string} org
    * @param {string} site
-   * @param {string} rootPath
+   * @param {string} rootPath index root path, `/` or `''` for the root index (key: `indexStoreKey`)
    * @returns {Promise<boolean>}
    */
   queryIndexExists(org: string, site: string, rootPath: string): Promise<boolean>;
@@ -136,7 +136,7 @@ export declare class StorageClient {
    *
    * @param {string} org
    * @param {string} site
-   * @param {string} rootPath
+   * @param {string} rootPath index root path, `/` or `''` for the root index (key: `indexStoreKey`)
    */
   deleteQueryIndex(org: string, site: string, rootPath: string): Promise<void>;
 
@@ -146,7 +146,7 @@ export declare class StorageClient {
    *
    * @param {string} org
    * @param {string} site
-   * @param {string} rootPath
+   * @param {string} rootPath index root path, `/` or `''` for the root index (key: `indexStoreKey`)
    * @returns {Promise<SharedTypes.StoredMerchantFeed>}
    */
   fetchMerchantFeedByPath(org: string, site: string, rootPath: string): Promise<SharedTypes.StoredMerchantFeed | null>;
@@ -156,7 +156,7 @@ export declare class StorageClient {
    *
    * @param {string} org
    * @param {string} site
-   * @param {string} rootPath
+   * @param {string} rootPath index root path, `/` or `''` for the root index (key: `indexStoreKey`)
    * @param {SharedTypes.StoredMerchantFeed} data
    */
   saveMerchantFeedByPath(org: string, site: string, rootPath: string, data: SharedTypes.StoredMerchantFeed): Promise<void>;
@@ -166,7 +166,7 @@ export declare class StorageClient {
    *
    * @param {string} org
    * @param {string} site
-   * @param {string} rootPath
+   * @param {string} rootPath index root path, `/` or `''` for the root index (key: `indexStoreKey`)
    * @returns {Promise<boolean>}
    */
   merchantFeedExists(org: string, site: string, rootPath: string): Promise<boolean>;
@@ -176,7 +176,7 @@ export declare class StorageClient {
    *
    * @param {string} org
    * @param {string} site
-   * @param {string} rootPath
+   * @param {string} rootPath index root path, `/` or `''` for the root index (key: `indexStoreKey`)
    */
   deleteMerchantFeed(org: string, site: string, rootPath: string): Promise<void>;
 

@@ -10,6 +10,8 @@
  * governing permissions and limitations under the License.
  */
 
+import { indexStoreKey } from './indexing.js';
+
 /**
  * @typedef {import("@cloudflare/workers-types").R2Bucket} R2Bucket
  * @typedef {import("./types/index").ProductBusEntry} ProductBusEntry
@@ -328,7 +330,7 @@ export class StorageClient {
   async fetchQueryIndexByPath(org, site, rootPath) {
     const { log } = this.ctx;
 
-    const key = `${org}/${site}/indices${rootPath}/index.json`;
+    const key = indexStoreKey(org, site, rootPath, 'index.json');
     log.debug('Fetching index from R2:', key);
 
     const object = await this.bucket.get(key);
@@ -349,7 +351,7 @@ export class StorageClient {
   async saveQueryIndexByPath(org, site, rootPath, data) {
     const { log } = this.ctx;
 
-    const key = `${org}/${site}/indices${rootPath}/index.json`;
+    const key = indexStoreKey(org, site, rootPath, 'index.json');
     log.debug('Saving index to R2:', key);
     await this.put(key, JSON.stringify(data));
   }
@@ -361,7 +363,7 @@ export class StorageClient {
    * @returns {Promise<boolean>}
    */
   async queryIndexExists(org, site, rootPath) {
-    const key = `${org}/${site}/indices${rootPath}/index.json`;
+    const key = indexStoreKey(org, site, rootPath, 'index.json');
     const object = await this.bucket.head(key);
     return !!object;
   }
@@ -372,7 +374,7 @@ export class StorageClient {
    * @param {string} rootPath
    */
   async deleteQueryIndex(org, site, rootPath) {
-    const key = `${org}/${site}/indices${rootPath}/index.json`;
+    const key = indexStoreKey(org, site, rootPath, 'index.json');
     this.ctx.log.debug('Deleting index from R2:', key);
     return this.bucket.delete(key);
   }
@@ -389,7 +391,7 @@ export class StorageClient {
   async fetchMerchantFeedByPath(org, site, rootPath) {
     const { log } = this.ctx;
 
-    const key = `${org}/${site}/indices${rootPath}/merchant-feed.json`;
+    const key = indexStoreKey(org, site, rootPath, 'merchant-feed.json');
     log.debug('Fetching merchant feed from R2:', key);
 
     const object = await this.bucket.get(key);
@@ -408,7 +410,7 @@ export class StorageClient {
   async saveMerchantFeedByPath(org, site, rootPath, data) {
     const { log } = this.ctx;
 
-    const key = `${org}/${site}/indices${rootPath}/merchant-feed.json`;
+    const key = indexStoreKey(org, site, rootPath, 'merchant-feed.json');
     log.debug('Saving merchant feed to R2:', key);
     await this.put(key, JSON.stringify(data));
   }
@@ -420,7 +422,7 @@ export class StorageClient {
    * @returns {Promise<boolean>}
    */
   async merchantFeedExists(org, site, rootPath) {
-    const key = `${org}/${site}/indices${rootPath}/merchant-feed.json`;
+    const key = indexStoreKey(org, site, rootPath, 'merchant-feed.json');
     const object = await this.bucket.head(key);
     return !!object;
   }
@@ -431,7 +433,7 @@ export class StorageClient {
    * @param {string} rootPath
    */
   async deleteMerchantFeed(org, site, rootPath) {
-    const key = `${org}/${site}/indices${rootPath}/merchant-feed.json`;
+    const key = indexStoreKey(org, site, rootPath, 'merchant-feed.json');
     this.ctx.log.debug('Deleting merchant feed from R2:', key);
     return this.bucket.delete(key);
   }

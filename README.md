@@ -38,6 +38,7 @@ import type { StoredOrderItem } from '@adobe/helix-commerce-shared/public-types'
 | Media | Image URL validation, image lookup and extraction, and media URL helpers |
 | Errors | `ResponseError`, `errorResponse` and `errorWithResponse` |
 | Indexing | Index tag validation, index path resolution and indexing job planning |
+| Paths | `checkDeliveryPath`, product and directory path patterns and validators, matching Edge Delivery's rules |
 | Crypto | `timingSafeEqual`, `parseSecretList` and `verifySharedSecret` for shared-secret checks |
 
 Each module has a TypeScript declaration file in `src/` that documents its functions.

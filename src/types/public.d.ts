@@ -286,7 +286,7 @@ export interface ProductBusVariant {
 export interface ProductBusEntry {
   /** Unique stock-keeping unit identifier. */
   sku: string;
-  /** URL path for this product (e.g. "/products/my-product"). */
+  /** URL path for this product (e.g. "/products/my-product"). Folder segments may contain letters, digits, `_` and `.`, joined by single `-`; the last segment only lowercase letters and digits joined by single `-`. */
   path: string;
   /** URL key used to construct the canonical path. */
   urlKey?: string;

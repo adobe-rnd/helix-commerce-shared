@@ -786,6 +786,41 @@ describe('StorageClient', () => {
     });
   });
 
+  describe('root index keys', () => {
+    const FILES = [
+      ['index.json', 'saveQueryIndexByPath', 'fetchQueryIndexByPath', 'queryIndexExists', 'deleteQueryIndex'],
+      ['merchant-feed.json', 'saveMerchantFeedByPath', 'fetchMerchantFeedByPath', 'merchantFeedExists', 'deleteMerchantFeed'],
+    ];
+
+    for (const [file, save, fetch, exists, del] of FILES) {
+      for (const rootPath of ['/', '']) {
+        it(`stores the root ${file} at indices/${file} for rootPath '${rootPath}'`, async () => {
+          const ctx = CONTEXT();
+          const { storage } = ctx.env.CATALOG_BUCKET;
+          const client = new StorageClient(ctx);
+          const data = { products: ['ABC123'] };
+
+          await client[save]('org', 'site', rootPath, data);
+          assert.deepStrictEqual([...storage.keys()], [`org/site/indices/${file}`]);
+          assert.deepStrictEqual(await client[fetch]('org', 'site', rootPath), data);
+          assert.strictEqual(await client[exists]('org', 'site', rootPath), true);
+
+          await client[del]('org', 'site', rootPath);
+          assert.strictEqual(storage.size, 0);
+        });
+      }
+
+      it(`does not read a root ${file} stored under indices//`, async () => {
+        const ctx = CONTEXT();
+        const client = new StorageClient(ctx);
+        await ctx.env.CATALOG_BUCKET.put(`org/site/indices//${file}`, '{"stale":true}');
+
+        assert.deepStrictEqual(await client[fetch]('org', 'site', '/'), {});
+        assert.strictEqual(await client[exists]('org', 'site', '/'), false);
+      });
+    }
+  });
+
   describe('Registry operations', () => {
     describe('fetchRegistry', () => {
       it('fetches registry', async () => {

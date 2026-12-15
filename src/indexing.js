@@ -113,6 +113,21 @@ export function rootPathToIndexKey(rootPath) {
 }
 
 /**
+ * Storage key of a file of the index at `rootPath`:
+ * `('org', 'site', '/products', 'index.json')` → `org/site/indices/products/index.json`.
+ * The root index (`/` or `''`) maps to `org/site/indices/{file}`, never `indices//{file}`.
+ *
+ * @param {string} org
+ * @param {string} site
+ * @param {string} rootPath index root path, `/` or `''` for the root index
+ * @param {string} file file name, e.g. `index.json` or `merchant-feed.json`
+ * @returns {string} storage key
+ */
+export function indexStoreKey(org, site, rootPath, file) {
+  return `${org}/${site}/indices${rootPath === '/' ? '' : rootPath}/${file}`;
+}
+
+/**
  * Whether a registry entry is a tag-only index.
  *
  * @param {IndexRegistryEntry | undefined} entry

@@ -38,6 +38,13 @@ export function indexKeyToRootPath(key: string): string;
 /** `/products` → `/products/index.json`; `/` → `/index.json`. */
 export function rootPathToIndexKey(rootPath: string): string;
 
+/**
+ * Storage key of a file of the index at `rootPath`:
+ * `('org', 'site', '/products', 'index.json')` → `org/site/indices/products/index.json`.
+ * The root index (`/` or `''`) maps to `org/site/indices/{file}`, never `indices//{file}`.
+ */
+export function indexStoreKey(org: string, site: string, rootPath: string, file: string): string;
+
 /** Whether a registry entry is a tag-only index. */
 export function isTaggedIndex(entry: IndexRegistryEntry | undefined): boolean;
 

@@ -20,6 +20,7 @@ import {
   isValidIndexTag,
   indexKeyToRootPath,
   rootPathToIndexKey,
+  indexStoreKey,
   isTaggedIndex,
   hasTaggedIndices,
   indexCreatedAt,
@@ -86,6 +87,17 @@ describe('indexing', () => {
       assert.strictEqual(indexKeyToRootPath('/products'), '/products');
       assert.strictEqual(rootPathToIndexKey('/products'), '/products/index.json');
       assert.strictEqual(rootPathToIndexKey('/'), '/index.json');
+    });
+
+    it('builds index storage keys without // for the root index', () => {
+      assert.strictEqual(indexStoreKey('org', 'site', '/products', 'index.json'), 'org/site/indices/products/index.json');
+      assert.strictEqual(indexStoreKey('org', 'site', '/products/_p/s_t', 'merchant-feed.json'), 'org/site/indices/products/_p/s_t/merchant-feed.json');
+      assert.strictEqual(indexStoreKey('org', 'site', '/', 'index.json'), 'org/site/indices/index.json');
+      assert.strictEqual(indexStoreKey('org', 'site', '', 'merchant-feed.json'), 'org/site/indices/merchant-feed.json');
+      assert.strictEqual(
+        indexStoreKey('org', 'site', indexKeyToRootPath('/index.json'), 'index.json'),
+        'org/site/indices/index.json',
+      );
     });
 
     it('identifies tagged indices', () => {

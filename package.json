@@ -1,6 +1,6 @@
 {
   "name": "@adobe/helix-commerce-shared",
-  "version": "1.21.2",
+  "version": "1.22.0",
   "description": "Shared logic for Helix Product Bus",
   "main": "src/index.js",
   "type": "module",

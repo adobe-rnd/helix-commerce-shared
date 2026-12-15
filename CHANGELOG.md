@@ -1,3 +1,16 @@
+# [1.22.0](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.21.2...v1.22.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* fail closed on non-string paths in checkDeliveryPath ([c00c82e](https://github.com/adobe-rnd/helix-commerce-shared/commit/c00c82ebbec8e37746971c26bb803e3e2da02e87))
+* return boolean from path validators instead of a type predicate ([11adcda](https://github.com/adobe-rnd/helix-commerce-shared/commit/11adcda4943c36748662b6dc808d34531d04a612))
+
+
+### Features
+
+* shared product and directory path validation ([674af5d](https://github.com/adobe-rnd/helix-commerce-shared/commit/674af5dafdfe0e4140399dc0bae8bc9038687498)), closes [#105](https://github.com/adobe-rnd/helix-commerce-shared/issues/105)
+
 ## [1.21.2](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.21.1...v1.21.2) (2026-12-15)
 
 

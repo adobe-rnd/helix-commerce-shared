@@ -1,3 +1,10 @@
+## [1.21.2](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.21.1...v1.21.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @cloudflare/workers-types to v4.20260702.1 ([#103](https://github.com/adobe-rnd/helix-commerce-shared/issues/103)) ([9646f5b](https://github.com/adobe-rnd/helix-commerce-shared/commit/9646f5bb10824083bad3bf26a72d41b213cb8505))
+
 ## [1.21.1](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.21.0...v1.21.1) (2026-12-10)
 
 

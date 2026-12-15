@@ -55,7 +55,7 @@ export function checkDeliveryPath(pathname) {
 /**
  * @param {unknown} path
  * @param {{ allowJson?: boolean }} [opts]
- * @returns {path is string}
+ * @returns {boolean}
  */
 export function isValidProductPath(path, { allowJson = false } = {}) {
   if (typeof path !== 'string') {
@@ -72,7 +72,7 @@ export function isValidProductPath(path, { allowJson = false } = {}) {
 /**
  * @param {unknown} path
  * @param {{ allowRoot?: boolean }} [opts]
- * @returns {path is string}
+ * @returns {boolean}
  */
 export function isValidDirectoryPath(path, { allowRoot = false } = {}) {
   if (typeof path !== 'string') {

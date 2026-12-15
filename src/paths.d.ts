@@ -80,7 +80,7 @@ export function checkDeliveryPath(pathname: unknown): DeliveryPathError | null;
 export function isValidProductPath(
   path: unknown,
   opts?: { allowJson?: boolean },
-): path is string;
+): boolean;
 
 /**
  * Whether `path` is a valid directory path: matches {@link DIRECTORY_PATH_PATTERN} and has at
@@ -90,4 +90,4 @@ export function isValidProductPath(
 export function isValidDirectoryPath(
   path: unknown,
   opts?: { allowRoot?: boolean },
-): path is string;
+): boolean;

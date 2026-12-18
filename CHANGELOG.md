@@ -1,3 +1,10 @@
+## [1.22.4](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.22.3...v1.22.4) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @adobe/helix-shared-utils to v3.2.1 ([#111](https://github.com/adobe-rnd/helix-commerce-shared/issues/111)) ([e7e1ec5](https://github.com/adobe-rnd/helix-commerce-shared/commit/e7e1ec5af40e98309c5b3a5376085c7dceef5c69))
+
 ## [1.22.3](https://github.com/adobe-rnd/helix-commerce-shared/compare/v1.22.2...v1.22.3) (2026-12-17)
 
 
